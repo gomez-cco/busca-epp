@@ -1466,6 +1466,18 @@ body.tema-claro .card-lift:hover, body.tema-beige .card-lift:hover { box-shadow:
   .fl-desc { display:none; }
   .fl-badge { position:static; display:inline-block; margin-bottom:.35rem; }
 }
+/* Banner Instagram GOVAK */
+.ig-banner { max-width:1100px; width:calc(100% - 2.4rem); box-sizing:border-box; margin:1.6rem auto 0; display:flex; align-items:center; gap:1rem; flex-wrap:wrap; padding:1.05rem 1.3rem; border-radius:16px; text-decoration:none; color:#fff; background:linear-gradient(115deg,#f58529 0%,#dd2a7b 45%,#8134af 75%,#515bd4 100%); box-shadow:0 8px 26px rgba(221,42,123,.28); transition:transform .2s, box-shadow .2s; }
+.ig-banner:hover { transform:translateY(-2px); box-shadow:0 12px 34px rgba(221,42,123,.42); }
+.ig-govak { flex:none; background:#f7f7f7; border-radius:12px; padding:.55rem .9rem; display:flex; align-items:center; box-shadow:0 4px 14px rgba(0,0,0,.18); }
+.ig-govak img { height:46px; width:auto; display:block; }
+.ig-kicker svg { vertical-align:-2px; margin-right:3px; }
+.ig-text { flex:1; min-width:200px; display:flex; flex-direction:column; line-height:1.25; }
+.ig-kicker { font-size:.68rem; text-transform:uppercase; letter-spacing:1.2px; font-weight:700; opacity:.9; }
+.ig-handle { font-family:'Google Sans Flex','Barlow Condensed',sans-serif; font-size:1.45rem; font-weight:900; letter-spacing:.3px; }
+.ig-sub { font-size:.8rem; opacity:.92; }
+.ig-btn { flex:none; background:#fff; color:#c1306b; font-weight:800; font-size:.85rem; border-radius:10px; padding:.65rem 1.25rem; white-space:nowrap; }
+@media (max-width:600px) { .ig-govak img { height:36px; } .ig-btn { width:100%; text-align:center; } .ig-handle { font-size:1.25rem; } }
 /* Encabezado en celular: tema + idioma bajan a una segunda fila (evita scroll horizontal) */
 @media (max-width:600px) {
   header { flex-wrap:wrap; row-gap:.4rem; height:auto; min-height:64px; padding:.4rem 1rem; }
@@ -2551,6 +2563,17 @@ if (document.getElementById('cal-dias')) calRender();
     <div id="modelSearchPanel" class="model-search-panel" style="display:none;"></div>
   </div>
 
+  <!-- Banner Instagram GOVAK -->
+  <a class="ig-banner scroll-fade" href="https://www.instagram.com/govakspa/" target="_blank" rel="noopener" aria-label="Ir al Instagram de GOVAK (@govakspa)">
+    <span class="ig-govak"><img src="govak-logo.png" alt="GOVAK" width="570" height="180" loading="lazy"></span>
+    <span class="ig-text">
+      <span class="ig-kicker"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg> Síguenos en Instagram</span>
+      <span class="ig-handle">@govakspa</span>
+      <span class="ig-sub">EPP, ropa corporativa y novedades de GOVAK — la empresa detrás de BuscaEPP</span>
+    </span>
+    <span class="ig-btn">Ver Instagram →</span>
+  </a>
+
   <!-- Aviso: Zona VIP abierta -->
   <div class="fl-open-banner scroll-fade">
     <span style="font-size:1.4rem;">🔓</span>
@@ -2804,6 +2827,7 @@ if (document.getElementById('cal-dias')) calRender();
   </section>
 
   <div class="fl-foot">
+    <a href="https://www.instagram.com/govakspa/" target="_blank" rel="noopener">📸 Instagram @govakspa</a> &nbsp;·&nbsp;
     ¿Eres del equipo GOVAK o cliente con cuenta? <a href="#" onclick="abrirLoginVIP();return false;">Inicia sesión aquí</a>
   </div>
 </div>
