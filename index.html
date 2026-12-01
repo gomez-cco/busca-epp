@@ -2519,14 +2519,15 @@ if (document.getElementById('cal-dias')) calRender();
   <div class="hero">
     <h1><span data-es="¿QUÉ NECESITAS SABER PARA ELEGIR TU" data-en="WHAT DO YOU NEED TO KNOW TO CHOOSE YOUR" data-pt="O QUE VOCÊ PRECISA SABER PARA ESCOLHER SEU" data-zh="选择您的防护装备需要了解什么？">¿QUÉ NECESITAS SABER PARA ELEGIR TU</span> <span data-es="EPP?" data-en="PPE?" data-pt="EPI?" data-zh="EPP">EPP?</span></h1>
     <p data-es="Busca el producto, entiende la norma que le aplica, y resuelve tus dudas técnicas — todo en un solo lugar" data-en="Search the product, understand the standard that applies to it, and solve your technical questions — all in one place" data-pt="Busque o produto, entenda a norma aplicável e resolva suas dúvidas técnicas — tudo em um só lugar" data-zh="搜索产品、了解适用标准并解决您的技术问题——一站式服务">Busca el producto, entiende la norma que le aplica, y resuelve tus dudas técnicas — todo en un solo lugar</p>
-    <div class="search-wrap">
+    <!-- Buscador de productos: vive en Zona VIP (Buscador de Fichas / Por Categoría). Se mantiene oculto porque el JS lo usa. -->
+    <div class="search-wrap" style="display:none;">
       <div class="search-icon">🔍</div>
       <input type="text" class="search-input" id="searchInput"
         placeholder="Ej: respirador, botín de seguridad, casco..."
-        oninput="onSearch();if(this.value.length===1)irASeccion('sec-productos',true)" autocomplete="off">
+        oninput="onSearch()" autocomplete="off">
       <button class="search-clear" id="clearBtn" onclick="clearSearch()">✕</button>
     </div>
-    <div id="searchTip" style="text-align:center;font-size:.75rem;color:var(--muted);margin-top:.5rem;">
+    <div id="searchTip" style="display:none;">
       💡 <span data-es="Usa * como comodín:" data-en="Use * as wildcard:" data-pt="Use * como coringa:" data-zh="使用*作为通配符：">Usa * como comodín:</span>
       <code style="background:rgba(245,158,11,.1);color:var(--accent);padding:1px 6px;border-radius:4px;font-size:.75rem;">*botin*acero*</code>
       &nbsp;·&nbsp;
@@ -2537,7 +2538,6 @@ if (document.getElementById('cal-dias')) calRender();
 
     <!-- Navegación rápida por secciones -->
     <nav class="fl-nav" aria-label="Secciones de la portada">
-      <a href="#sec-productos" onclick="irASeccion('sec-productos');return false;">🛡️ Productos</a>
       <a href="#sec-biblioteca" onclick="irASeccion('sec-biblioteca');return false;">📚 Biblioteca</a>
       <a href="#sec-herramientas" onclick="irASeccion('sec-herramientas');return false;">🧮 Herramientas</a>
       <a href="#sec-proveedores" onclick="irASeccion('sec-proveedores');return false;">🏭 Proveedores</a>
@@ -2584,16 +2584,8 @@ if (document.getElementById('cal-dias')) calRender();
     </div>
   </div>
 
-  <!-- 01 · PRODUCTOS -->
-  <section class="fl-section" id="sec-productos">
-    <div class="fl-head">
-      <span class="fl-num">01</span>
-      <div>
-        <div class="fl-kicker">Catálogo</div>
-        <h2 class="fl-h2">Busca EPP por familia</h2>
-        <p class="fl-sub">Elige una familia o usa el buscador para ver productos, normas y quién los vende.</p>
-      </div>
-    </div>
+  <!-- Catálogo de productos: movido a Zona VIP. Oculto, se mantiene porque el JS lo usa. -->
+  <div id="sec-productos" style="display:none;">
     <div class="filters" id="filtersArea">
       <span class="filter-label" data-es="Familia:" data-en="Family:" data-pt="Família:" data-zh="类别：">Familia:</span>
     </div>
@@ -2606,11 +2598,11 @@ if (document.getElementById('cal-dias')) calRender();
       <p data-es="Intenta con otro término o revisa los filtros" data-en="Try another term or check the filters" data-pt="Tente outro termo ou verifique os filtros" data-zh="请尝试其他搜索词或检查筛선条件">Intenta con otro término o revisa los filtros</p>
     </div>
     </div>
-  </section>
+  </div>
 
   <section class="fl-section scroll-fade" id="sec-biblioteca">
     <div class="fl-head">
-      <span class="fl-num">02</span>
+      <span class="fl-num">01</span>
       <div>
         <div class="fl-kicker">Biblioteca técnica · antes Zona VIP</div>
         <h2 class="fl-h2">Aprende y resuelve dudas normativas</h2>
@@ -2653,7 +2645,7 @@ if (document.getElementById('cal-dias')) calRender();
 
   <section class="fl-section scroll-fade" id="sec-herramientas">
     <div class="fl-head">
-      <span class="fl-num">03</span>
+      <span class="fl-num">02</span>
       <div>
         <div class="fl-kicker">Herramientas</div>
         <h2 class="fl-h2">Calcula, genera y documenta</h2>
@@ -2706,7 +2698,7 @@ if (document.getElementById('cal-dias')) calRender();
 
   <section class="fl-section scroll-fade" id="sec-proveedores">
     <div class="fl-head">
-      <span class="fl-num">04</span>
+      <span class="fl-num">03</span>
       <div>
         <div class="fl-kicker">Proveedores</div>
         <h2 class="fl-h2">Quién fabrica y quién vende</h2>
@@ -2734,7 +2726,7 @@ if (document.getElementById('cal-dias')) calRender();
 
   <section class="fl-section scroll-fade" id="sec-comunidad">
     <div class="fl-head">
-      <span class="fl-num">05</span>
+      <span class="fl-num">04</span>
       <div>
         <div class="fl-kicker">Comunidad</div>
         <h2 class="fl-h2">Ferias, expertos y empleo</h2>
@@ -2765,10 +2757,10 @@ if (document.getElementById('cal-dias')) calRender();
     </div>
   </section>
 
-  <!-- 06 · FUENTES OFICIALES -->
+  <!-- 05 · FUENTES OFICIALES -->
   <section class="fl-section scroll-fade" id="sec-fuentes">
     <div class="fl-head">
-      <span class="fl-num">06</span>
+      <span class="fl-num">05</span>
       <div>
         <div class="fl-kicker">Fuentes oficiales</div>
         <h2 class="fl-h2">Verifica en la fuente</h2>
@@ -21475,7 +21467,7 @@ function karyMostrarProductos(termino) {
             </div>`;
           }).join('')}
         </div>
-        ${resultados.length === 4 ? `<div style="margin-top:.5rem;"><button onclick="showTab('epp'); document.getElementById('searchInput').value='${termino}'; renderProducts(); karyToggle();" style="background:rgba(245,158,11,.15);color:var(--accent);border:1px solid rgba(245,158,11,.3);border-radius:6px;padding:3px 8px;cursor:pointer;font-size:.68rem;">Ver todos →</button></div>` : ''}
+        ${resultados.length === 4 ? `<div style="margin-top:.5rem;"><button onclick="irASubVIP('fichas'); setTimeout(()=>{const i=document.getElementById('vipBuscadorInput'); if(i){i.value='${termino}'; buscarFichaVIP('${termino}');}},350); karyToggle();" style="background:rgba(245,158,11,.15);color:var(--accent);border:1px solid rgba(245,158,11,.3);border-radius:6px;padding:3px 8px;cursor:pointer;font-size:.68rem;">Ver todos →</button></div>` : ''}
       </div>
     </div>`;
   cont.scrollTop = cont.scrollHeight;
